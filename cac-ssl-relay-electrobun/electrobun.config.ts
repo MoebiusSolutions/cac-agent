@@ -6,6 +6,7 @@ export default {
     identifier: "com.moesol.cac.sslrelay",
     version: "0.2.2",
   },
+  scripts: { postBuild: "scripts/windows-taskbar-icon.ts" },
   build: {
     mainProcess: "bun",
     bun: { entrypoint: "src/bun/index.ts", external: ["koffi"] },

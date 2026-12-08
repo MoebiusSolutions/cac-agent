@@ -6,6 +6,8 @@ A Java-free implementation of `cac-ssl-relay`. TypeScript owns the listeners, SO
 
 Install Bun 1.4.4 or later and the [Electrobun platform prerequisites](https://framework.blackboard.sh/electrobun/guides/compatability/) for your operating system. Windows certificate-store mode uses built-in Windows TLS/CNG APIs and your existing smart-card driver; no OpenSSL or PKCS#11 provider configuration is required. OpenSSL-based modes require matching native OpenSSL 3 libraries. PKCS#11 mode additionally requires the [OpenSSL PKCS#11 provider](https://github.com/openssl-projects/pkcs11-provider) and card middleware such as OpenSC. Bun 1.4 includes the [Windows ARM64 FFI correction](https://bun.com/blog/bun-v1.4); native Windows tests use Bun 1.4.4.
 
+On Windows, open PowerShell in a checkout on a local Windows drive, such as `C:\src\cac-agent`. Windows Bun can fail to read the Electrobun executable metadata when the project is on a WSL share (`\\wsl.localhost\...` or `\\wsl$\...`). If you copy the project from WSL, omit `node_modules`, `.hutch`, `.cottontail-tmp`, and generated build output so Windows can install its own dependencies and SDK.
+
 ```sh
 cd cac-ssl-relay-electrobun
 bun install --frozen-lockfile
