@@ -90,11 +90,22 @@ const window = new BrowserWindow({
 
 let releaseWindowIcon = () => {};
 let windowsTray: ReturnType<typeof installWindowsTray> | undefined;
+export function reopenMainWindow(): boolean {
+  if (closing) return false;
+  if (window.isMinimized()) window.unminimize();
+  window.show();
+  windowsTray?.hideIcon();
+  return true;
+}
+Electrobun.events.on("reopen", reopenMainWindow);
+
 if (process.platform === "win32") {
   const iconPath = join(PATHS.RESOURCES_FOLDER, "app.ico");
   try { releaseWindowIcon = installWindowsWindowIcon(window.ptr, iconPath); }
   catch (error) { console.warn("Could not apply the Windows window icon:", error); }
-  windowsTray = installWindowsTray(window, iconPath, stopAndQuit, () => rpc.request.showClosePrompt({}));
+  windowsTray = installWindowsTray(window, iconPath, {
+    quit: stopAndQuit, reopen: reopenMainWindow, showPrompt: () => rpc.request.showClosePrompt({}),
+  });
 }
 
 let quitApproved = false;

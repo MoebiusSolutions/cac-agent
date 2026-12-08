@@ -18,7 +18,11 @@ function confirmQuitWithoutView(window: BrowserWindow): Promise<boolean> {
   });
 }
 
-export function installWindowsTray(window: BrowserWindow, iconPath: string, quit: () => void, showPrompt: () => Promise<void>) {
+export function installWindowsTray(window: BrowserWindow, iconPath: string, actions: {
+  quit(): void;
+  reopen(): void;
+  showPrompt(): Promise<void>;
+}) {
   let tray: Tray | undefined;
   let prompting = false;
   let shuttingDown = false;
@@ -35,11 +39,8 @@ export function installWindowsTray(window: BrowserWindow, iconPath: string, quit
         icon.on("tray-clicked", event => {
           if (shuttingDown) return;
           const { action } = (event as ElectrobunEvent<{ action: string }, {}>).data;
-          if (action === "open") {
-            if (window.isMinimized()) window.unminimize();
-            window.show();
-            icon.setVisible(false);
-          } else if (action === "quit") quit();
+          if (action === "open") actions.reopen();
+          else if (action === "quit") actions.quit();
         });
         tray = icon;
       } catch (error) {
@@ -58,11 +59,11 @@ export function installWindowsTray(window: BrowserWindow, iconPath: string, quit
     try {
       if (window.isMinimized()) window.unminimize();
       window.show();
-      await showPrompt();
+      await actions.showPrompt();
     } catch (error) {
       if (shuttingDown) return;
       console.warn("Could not display the in-app close dialog:", error);
-      if (await confirmQuitWithoutView(window) && !shuttingDown) quit();
+      if (await confirmQuitWithoutView(window) && !shuttingDown) actions.quit();
     } finally {
       prompting = false;
     }
@@ -74,6 +75,7 @@ export function installWindowsTray(window: BrowserWindow, iconPath: string, quit
   });
   return {
     moveToTray,
+    hideIcon() { tray?.setVisible(false); },
     dispose() {
       shuttingDown = true;
       tray?.remove();

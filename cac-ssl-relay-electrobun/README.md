@@ -85,6 +85,8 @@ Legacy non-binding properties are preserved when saving. Java-specific `pkcs11.c
 
 ## Lifecycle and saved data
 
+The desktop app runs once per user. Launching it again brings the existing window forward, including when it is minimized or in the Windows system tray. The running relay keeps its listeners and active connections.
+
 Start validates the native identity and binds every listener. A failure rolls back all listeners. **Relay running** means all configured listeners are bound. Stopping or quitting closes listeners, client connections, and native TLS sessions. The relay accepts up to 256 clients and keeps the latest 500 log entries in memory.
 
 On Windows, closing the window opens a dialog. **Move to tray** hides the window from the taskbar and keeps active connections open. **Stop and quit** closes connections and exits. **Cancel** or **Esc** returns to the app. From the tray menu, choose **Open CAC SSL Relay** to bring the window back or **Quit** to stop the relay and exit. On macOS and Linux, closing the window quits the app.

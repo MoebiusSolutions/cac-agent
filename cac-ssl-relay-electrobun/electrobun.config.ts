@@ -9,7 +9,7 @@ export default {
   scripts: { postBuild: "scripts/windows-taskbar-icon.ts" },
   build: {
     mainProcess: "bun",
-    bun: { entrypoint: "src/bun/index.ts", external: ["koffi"] },
+    bun: { entrypoint: "src/bun/launch.ts", external: ["koffi"] },
     views: {
       mainview: { entrypoint: "src/mainview/index.ts" },
     },
