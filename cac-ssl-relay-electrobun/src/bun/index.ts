@@ -5,6 +5,7 @@ import { RelayEngine } from "./relay-engine";
 import { defaultSettings, SettingsStore } from "./settings";
 import { listWindowsCertificates } from "./windows-certificates";
 import { installWindowsWindowIcon } from "./windows-window-icon";
+import { installWindowsTray } from "./windows-tray";
 import type { RelayRPC, Result } from "../shared/types";
 
 const relay = new RelayEngine();
@@ -69,6 +70,11 @@ const rpc = BrowserView.defineRPC<RelayRPC>({
       )),
       stopRelay: () => mutate(() => relay.stop()),
       clearLogs: () => mutate(() => relay.clearLogs()),
+      closeWindow: ({ action }) => result(() => {
+        if (closing || !windowsTray) throw new Error("The close action is unavailable.");
+        if (action === "tray") windowsTray.moveToTray();
+        else if (action === "quit") stopAndQuit();
+      }),
     },
     messages: {},
   },
@@ -83,9 +89,12 @@ const window = new BrowserWindow({
 });
 
 let releaseWindowIcon = () => {};
+let windowsTray: ReturnType<typeof installWindowsTray> | undefined;
 if (process.platform === "win32") {
-  try { releaseWindowIcon = installWindowsWindowIcon(window.ptr, join(PATHS.RESOURCES_FOLDER, "app.ico")); }
+  const iconPath = join(PATHS.RESOURCES_FOLDER, "app.ico");
+  try { releaseWindowIcon = installWindowsWindowIcon(window.ptr, iconPath); }
   catch (error) { console.warn("Could not apply the Windows window icon:", error); }
+  windowsTray = installWindowsTray(window, iconPath, stopAndQuit, () => rpc.request.showClosePrompt({}));
 }
 
 let quitApproved = false;
@@ -93,6 +102,7 @@ let shutdown: Promise<void> | null = null;
 function stopAndQuit(): void {
   if (shutdown) return;
   closing = true;
+  windowsTray?.dispose();
   shutdown = (async () => {
     await operations;
     await relay.stop();

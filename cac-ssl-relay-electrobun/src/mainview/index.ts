@@ -1,7 +1,23 @@
 import { Electroview } from "electrobun/view";
 import type { AppSnapshot, Configuration, LaunchSettings, RelayBinding, RelayKind, RelayRPC, RelayState, Result, WindowsCertificate } from "../shared/types";
 
-const rpc = Electroview.defineRPC<RelayRPC>({ handlers: { requests: {}, messages: {} } });
+const closeDialog = element<HTMLDialogElement>("close-dialog");
+const closeActions = element<HTMLFormElement>("close-actions");
+const closeError = element<HTMLParagraphElement>("close-error");
+let applyingCloseAction = false;
+
+const rpc = Electroview.defineRPC<RelayRPC>({
+  handlers: {
+    requests: {
+      showClosePrompt: () => {
+        if (closeDialog.open) return;
+        closeError.hidden = true;
+        closeDialog.showModal();
+      },
+    },
+    messages: {},
+  },
+});
 const view = new Electroview({ rpc });
 void view;
 
@@ -10,6 +26,27 @@ function element<T extends HTMLElement>(id: string): T {
   if (!result) throw new Error(`Missing UI element: ${id}`);
   return result as T;
 }
+
+closeDialog.addEventListener("cancel", event => {
+  if (applyingCloseAction) event.preventDefault();
+});
+
+closeActions.addEventListener("submit", async event => {
+  const choice = event.submitter instanceof HTMLButtonElement ? event.submitter.value : "cancel";
+  if (choice === "cancel" && !applyingCloseAction) return;
+  event.preventDefault();
+  if (applyingCloseAction || (choice !== "tray" && choice !== "quit")) return;
+  applyingCloseAction = true;
+  try {
+    unwrap(await rpc.request.closeWindow({ action: choice }));
+    closeDialog.close();
+  } catch (error) {
+    closeError.textContent = error instanceof Error ? error.message : String(error);
+    closeError.hidden = false;
+  } finally {
+    applyingCloseAction = false;
+  }
+});
 
 const inputs = {
   sslLibraryPath: element<HTMLInputElement>("ssl-library-path"),

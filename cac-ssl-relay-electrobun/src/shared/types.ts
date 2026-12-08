@@ -93,11 +93,12 @@ export type RelayRPC = {
       startRelay: { params: LaunchSecrets; response: Result<RelayState> };
       stopRelay: { params: {}; response: Result<RelayState> };
       clearLogs: { params: {}; response: Result<RelayState> };
+      closeWindow: { params: { action: "tray" | "quit" }; response: Result<void> };
     };
     messages: {};
   };
   webview: {
-    requests: {};
+    requests: { showClosePrompt: { params: {}; response: void } };
     messages: {};
   };
 };

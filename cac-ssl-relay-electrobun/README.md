@@ -85,7 +85,9 @@ Legacy non-binding properties are preserved when saving. Java-specific `pkcs11.c
 
 ## Lifecycle and saved data
 
-Start validates the native identity and binds every listener. A failure rolls back all listeners. **Relay running** means all configured listeners are bound. Stop/restart and closing the window close listeners, client connections, and native TLS sessions. Up to 256 clients are accepted; the latest 500 log entries remain in memory.
+Start validates the native identity and binds every listener. A failure rolls back all listeners. **Relay running** means all configured listeners are bound. Stopping or quitting closes listeners, client connections, and native TLS sessions. The relay accepts up to 256 clients and keeps the latest 500 log entries in memory.
+
+On Windows, closing the window opens a dialog. **Move to tray** hides the window from the taskbar and keeps active connections open. **Stop and quit** closes connections and exits. **Cancel** or **Esc** returns to the app. From the tray menu, choose **Open CAC SSL Relay** to bring the window back or **Quit** to stop the relay and exit. On macOS and Linux, closing the window quits the app.
 
 In Windows certificate-store mode, Windows owns PIN entry and caching; the app never reads the PIN. In OpenSSL modes, PINs and key passphrases stay in session memory and are provided through a native UI callback. Secrets are excluded from saved settings and redacted from displayed errors/logs. No PIN-bearing command line, environment variable, or configuration file is created by the application. The PKCS#11 provider may cache its PIN in memory for the active context; stopping releases that context and wipes the app's native PIN buffer.
 
