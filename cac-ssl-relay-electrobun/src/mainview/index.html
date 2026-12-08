@@ -11,7 +11,7 @@
       <header class="app-header">
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5.5c0 4.1 2.8 7.4 7.5 9.5 4.7-2.1 7.5-5.4 7.5-9.5V6L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m13 7-4 6h3l-1 4 4-6h-3l1-4Z" fill="currentColor"/></svg>
+            <svg viewBox="0 0 24 24" fill="none"><g id="relay-shield"><path d="M12 3 4.5 6v5.5c0 4.1 2.8 7.4 7.5 9.5 4.7-2.1 7.5-5.4 7.5-9.5V6L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m13 7-4 6h3l-1 4 4-6h-3l1-4Z" fill="currentColor"/></g></svg>
           </div>
           <div><h1>CAC SSL Relay</h1><p>Smart-card access for your developer tools</p></div>
         </div>
@@ -101,6 +101,23 @@
         <footer class="app-footer"><span>LOCAL CONNECTIONS · CAC-AUTHENTICATED TLS</span><span id="save-hint">Save your settings and bindings before starting.</span></footer>
       </main>
     </div>
+    <dialog id="close-dialog" class="panel close-dialog" aria-labelledby="close-title" aria-describedby="close-description">
+      <div class="close-dialog-body">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><use href="#relay-shield"/></svg>
+        </div>
+        <div>
+          <h2 id="close-title">Close CAC SSL Relay?</h2>
+          <p id="close-description">Move the app to the system tray to keep active connections open. Quitting stops the relay and closes those connections.</p>
+        </div>
+      </div>
+      <p id="close-error" class="notification" role="alert" hidden></p>
+      <form method="dialog" id="close-actions">
+        <button type="submit" value="cancel" class="button">Cancel</button>
+        <button type="submit" value="quit" class="button">Stop and quit</button>
+        <button type="submit" value="tray" class="button primary" autofocus>Move to tray</button>
+      </form>
+    </dialog>
     <script type="module" src="index.js"></script>
   </body>
 </html>

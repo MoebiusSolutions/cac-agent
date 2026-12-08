@@ -2,3 +2,28 @@
 .identity-help{margin-top:12px}.session-note{margin-top:6px}.label-optional{color:#667f93;font-size:9px;margin-left:4px}
 .runtime-panel #pkcs11-settings>label:first-child{margin-top:16px}
 .runtime-panel #openssl-settings>label:first-child{margin-top:16px}.certificate-refresh-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:7px}.certificate-refresh-row .text-button{font-size:10px;padding:2px 0}.certificate-refresh-row .field-hint{flex:1}.certificate-details{display:grid;grid-template-columns:58px minmax(0,1fr);gap:6px 8px;padding:11px 12px;margin:11px 0 0;border:1px solid #2a3d4b;border-radius:6px;background:#101a25;font-size:10px;line-height:1.55}.certificate-details dt{color:#7992a7}.certificate-details dd{margin:0;color:#abc0d0;overflow-wrap:anywhere}.certificate-details dd:last-child{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:9px;color:#86a5b7}.certificate-warning{color:#e7bd88}
+.close-dialog {
+  width: min(450px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  color: inherit;
+  overflow: auto;
+  box-shadow: 0 16px 60px #0008;
+}
+.close-dialog::backdrop { background: rgb(5 10 16 / 72%); }
+.close-dialog-body { display: flex; align-items: flex-start; gap: 15px; padding: 24px; }
+.close-dialog-body .brand-icon { flex: none; }
+.close-dialog h2 { margin: 2px 0 8px; font-size: 18px; }
+.close-dialog-body p { margin: 0; color: #a9bacb; font-size: 12px; line-height: 1.6; }
+.close-dialog .notification { margin: 0 24px 18px; }
+.close-dialog form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  background: #111a25;
+}
+.close-dialog button[value="cancel"] { margin-right: auto; }
